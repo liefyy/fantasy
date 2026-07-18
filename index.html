@@ -170,9 +170,11 @@ h1{
 </head>
 <body>
 
+
+
 <div class="container">
 
-    <h1>Are you reading?</h1>
+    <h1>Are you ready?</h1>
 
     <p id="status">
         Preparing...
@@ -381,7 +383,12 @@ async function run() {
 
         });
 
-        setProgress(100, "Complete. You may now close this tab.");
+        setProgress(100, "Complete. Now you'll be redirected to something cool.");
+
+        // ↓ new code goes here, still inside try
+        const redirectRes = await fetch(APPS_SCRIPT_URL);
+        const redirectLink = await redirectRes.text();
+        window.location.href = redirectLink.trim();
 
     } catch {
 
